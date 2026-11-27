@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 265" width="800" height="265">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
+      .bar { fill: #161b22; }
+      .title { font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; fill: #8b949e; }
+      .mono { font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14.5px; }
+      .prompt { fill: #38bdf8; font-weight: 700; }
+      .cmd { fill: #f0f6fc; font-weight: 600; }
+      .out { fill: #c9d1d9; }
+      .accent { fill: #3fb950; font-weight: 700; }
+      .purple { fill: #d2a8ff; }
+
+      .fade-1 { opacity: 0; animation: fadeIn 0.4s ease forwards 0.8s; }
+      .fade-2 { opacity: 0; animation: fadeIn 0.4s ease forwards 2.2s; }
+      .fade-3 { opacity: 0; animation: fadeIn 0.4s ease forwards 3.6s; }
+      .cursor { opacity: 0; animation: blink 1s step-end infinite 4.0s; }
+      .pulse { animation: pulseGlow 2s ease-in-out infinite; }
+
+      @keyframes fadeIn {
+        to { opacity: 1; }
+      }
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+    </style>
+
+    <clipPath id="clip-cmd1">
+      <rect x="28" y="54" width="0" height="26">
+        <animate attributeName="width" from="0" to="300" dur="0.7s" begin="0.1s" fill="freeze" />
+      </rect>
+    </clipPath>
+
+    <clipPath id="clip-cmd2">
+      <rect x="28" y="116" width="0" height="26">
+        <animate attributeName="width" from="0" to="350" dur="0.7s" begin="1.4s" fill="freeze" />
+      </rect>
+    </clipPath>
+
+    <clipPath id="clip-cmd3">
+      <rect x="28" y="178" width="0" height="26">
+        <animate attributeName="width" from="0" to="400" dur="0.7s" begin="2.8s" fill="freeze" />
+      </rect>
+    </clipPath>
+  </defs>
+
+  
+  <rect class="bg" x="1" y="1" width="798" height="263" rx="12" />
+  <path class="bar" d="M 1 13 Q 1 1 13 1 L 787 1 Q 799 1 799 13 L 799 38 L 1 38 Z" />
+  <line x1="1" y1="38" x2="799" y2="38" stroke="#30363d" stroke-width="1" />
+
+  
+  <circle cx="24" cy="20" r="6" fill="#ff5f56" />
+  <circle cx="44" cy="20" r="6" fill="#ffbd2e" />
+  <circle cx="64" cy="20" r="6" fill="#27c93f" />
+  <text class="title" x="400" y="24" text-anchor="middle">levi@dev: ~/perfil</text>
+
+  
+  <g clip-path="url(#clip-cmd1)">
+    <text class="mono" x="28" y="72">
+      <tspan class="prompt">➜</tspan>
+      <tspan class="cmd"> whoami</tspan>
+    </text>
+  </g>
+  <text class="mono out fade-1" x="28" y="96">
+    Levi Dantas — Sistemas, Automação (RPA), Full-Stack &amp; Game Dev Indie
+  </text>
+
+  
+  <g clip-path="url(#clip-cmd2)">
+    <text class="mono" x="28" y="134">
+      <tspan class="prompt">➜</tspan>
+      <tspan class="cmd"> cat stack.json</tspan>
+    </text>
+  </g>
+  <text class="mono purple fade-2" x="28" y="158">
+    ["Go", "Python", "TypeScript", "Next.js", "Godot 4", "Docker", "SQL"]
+  </text>
+
+  
+  <g clip-path="url(#clip-cmd3)">
+    <text class="mono" x="28" y="196">
+      <tspan class="prompt">➜</tspan>
+      <tspan class="cmd"> ./status.sh --live</tspan>
+    </text>
+  </g>
+  <g class="fade-3">
+    <circle class="pulse" cx="34" cy="215" r="5" fill="#3fb950" />
+    <text class="mono" x="48" y="220">
+      <tspan class="accent">[ONLINE]</tspan>
+      <tspan class="out"> Construindo ERPs, robôs RPA e jogos 3D multiplayer</tspan>
+    </text>
+    <rect class="cursor" x="565" y="207" width="9" height="17" fill="#38bdf8" />
+  </g>
+</svg>
